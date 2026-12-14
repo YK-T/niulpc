@@ -81,6 +81,30 @@
     cancelAnimationFrame(raf);
     if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
   }
+  /* 無法開啟相機時的權限說明 */
+  function cameraHelp() {
+    var ua = navigator.userAgent;
+    var inApp = /Line\/|FBAN|FBAV|Instagram|Threads|MicroMessenger/i.test(ua);
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    var secs = {
+      inapp: "<h3>在 LINE／IG／FB 裡打開的？</h3><p>這些 App 內建的瀏覽器常常不能使用相機。請點右上角「⋯」或分享按鈕，選擇「用瀏覽器開啟」（Safari 或 Chrome）後再試一次。</p>",
+      ios: "<h3>iPhone／iPad（Safari）</h3><ol>" +
+        "<li>點網址列左邊的「<b>大小</b>」或「<b>ᴀA</b>」圖示 →「<b>網站設定</b>」→「相機」選「<b>允許</b>」，再重新整理頁面。</li>" +
+        "<li>如果還是不行：打開「<b>設定</b>」App →「<b>Safari</b>」→「<b>相機</b>」，改成「<b>詢問</b>」或「<b>允許</b>」。</li>" +
+        "<li>若用 Chrome：「設定」App →「<b>Chrome</b>」→ 開啟「<b>相機</b>」。</li></ol>",
+      android: "<h3>Android（Chrome）</h3><ol>" +
+        "<li>點網址列左邊的「<b>設定圖示</b>」或「<b>🔒</b>」→「<b>權限</b>」→ 開啟「<b>相機</b>」，再重新整理頁面。</li>" +
+        "<li>如果還是不行：手機「<b>設定</b>」→「<b>應用程式</b>」→「<b>Chrome</b>」→「<b>權限</b>」→「相機」選「<b>使用應用程式時允許</b>」。</li></ol>",
+      pc: "<h3>電腦瀏覽器</h3><p>點網址列左邊的鎖頭圖示，把「相機」改成「允許」，再重新整理頁面。</p>"
+    };
+    var order = inApp ? ["inapp", ios ? "ios" : "android"] : ios ? ["ios", "inapp"] : android ? ["android", "inapp"] : ["pc", "ios", "android"];
+    return '<div class="cam-help"><p class="cam-help-lead">⚠️ 無法開啟相機，請依照下列步驟開啟相機權限：</p>' +
+      order.map(function (k) { return secs[k]; }).join("") +
+      '<p class="cam-help-alt">也可以直接用手機內建的<b>相機 App</b> 對準 QR code 掃描，一樣會自動集章。</p>' +
+      '<div class="center"><button class="btn small" type="button" onclick="location.reload()">設定好了，重新整理</button></div></div>';
+  }
+
   function manualForm() {
     return '<form class="code-input" id="code-form"><input id="code-in" placeholder="或輸入 QR code 下方的代碼" autocomplete="off"><button class="btn small">送出</button></form>';
   }
@@ -94,7 +118,7 @@
 
   document.getElementById("scan-btn").addEventListener("click", function () {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      var b0 = openModal('<h2>掃描 QR code</h2><p class="center">這個瀏覽器無法在網頁中開啟相機，請直接用手機內建相機掃描展場的 QR code。</p>' + manualForm());
+      var b0 = openModal('<h2>掃描 QR code</h2>' + cameraHelp() + manualForm());
       bindManual(b0);
       return;
     }
@@ -127,7 +151,7 @@
       };
       tick();
     }).catch(function () {
-      msg.textContent = "無法開啟相機，請確認已允許相機權限，或改用手機內建相機掃描。";
+      body.querySelector(".scan-box").innerHTML = cameraHelp();
     });
   });
 })();

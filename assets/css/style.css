@@ -159,6 +159,15 @@ h1, h2, h3 { line-height: 1.35; margin: 0 0 .6em; }
 .code-input { display: flex; gap: 8px; margin-top: 14px; }
 .code-input input { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; font: inherit; }
 
+/* 相機權限說明 */
+.cam-help { font-size: .93rem; }
+.cam-help-lead { margin: 0 0 10px; padding: 10px 12px; background: var(--amber-100); border: 1.5px solid var(--amber); border-radius: 10px; font-weight: 700; }
+.cam-help h3 { font-size: 1rem; color: var(--green-700); margin: 14px 0 4px; }
+.cam-help ol { margin: 0; padding-left: 1.3em; }
+.cam-help li { margin-bottom: 4px; }
+.cam-help p { margin: 0; }
+.cam-help-alt { margin: 14px 0 12px !important; color: var(--muted); }
+
 /* ---------- 展場地圖 ---------- */
 .hall { padding: 16px; margin-bottom: 26px; }
 .hall h2 { font-size: 1.15rem; color: var(--green-900); margin-bottom: 10px; }
