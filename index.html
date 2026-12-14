@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宜蘭大學 蘭地爬寵社</title>
+<meta name="description" content="宜蘭大學 蘭地爬寵社 爬蟲展覽網站">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="container">
+  <figure class="poster"><img id="poster" alt=""></figure>
+
+  <section class="card event-info">
+    <dl>
+      <dt>活動名稱：</dt><dd id="ev-name"></dd>
+      <dt>時間：</dt><dd id="ev-time"></dd>
+      <dt>地點：</dt><dd id="ev-place"></dd>
+    </dl>
+  </section>
+  <p class="event-intro" id="ev-intro"></p>
+
+  <section class="section" id="game">
+    <h2 class="section-title" id="game-title"></h2>
+    <div class="card game-box">
+      <h3>方法：</h3>
+      <p id="game-method"></p>
+      <h3>規則：</h3>
+      <ol id="game-rules"></ol>
+      <div class="center"><a class="btn" href="quest.html">開始探索</a></div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  var e = SITE.event, g = SITE.game;
+  var img = document.getElementById("poster");
+  img.src = e.poster; img.alt = e.posterAlt;
+  document.getElementById("ev-name").textContent = e.name;
+  document.getElementById("ev-time").textContent = e.time;
+  document.getElementById("ev-place").textContent = e.place;
+  document.getElementById("ev-intro").textContent = e.intro;
+  document.getElementById("game-title").innerHTML = esc(g.title).replace(/（(.+)）/, "<small>（$1）</small>");
+  document.getElementById("game-method").textContent = g.method;
+  document.getElementById("game-rules").innerHTML = g.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
+})();
+</script>
+</body>
+</html>

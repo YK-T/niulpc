@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>集章 QR code（工作人員用）</title>
+<meta name="description" content="宜蘭大學 蘭地爬寵社 爬蟲展覽網站">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="container">
+  <h1 class="page-title">集章 QR code</h1>
+  <div class="card no-print" style="padding:16px 18px;margin-bottom:20px">
+    <p style="margin:0 0 8px">此頁給工作人員列印用（選單裡沒有連結）。QR code 會指向<b>目前這個網站</b>的任務頁，所以請在網站上線到 GitHub Pages 之後，再從正式網址打開這一頁列印。</p>
+    <p style="margin:0 0 12px">網站網址：<code id="base"></code></p>
+    <button class="btn small" onclick="print()">列印</button>
+  </div>
+  <div class="qr-grid" id="qrs"></div>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
+<script>
+(function () {
+  var base = location.href.replace(/[^\/]*([?#].*)?$/, "");
+  document.getElementById("base").textContent = base;
+  document.getElementById("qrs").innerHTML = SITE.stamps.map(function (s) {
+    var url = base + "quest.html?s=" + encodeURIComponent(s.code);
+    var q = qrcode(0, "M"); q.addData(url); q.make();
+    return '<div class="card qr-item"><h2 style="margin:0">蘭地探索任務 ' + s.id + '</h2><div>' + esc(s.name) + '</div>' +
+      '<img src="' + q.createDataURL(8, 4) + '" alt="第' + s.id + '站 QR code"><div><b>' + esc(s.code) + '</b></div><div class="u">' + esc(url) + "</div></div>";
+  }).join("");
+})();
+</script>
+</body>
+</html>

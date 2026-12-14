@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合作廠商｜蘭地爬寵社</title>
+<meta name="description" content="宜蘭大學 蘭地爬寵社 爬蟲展覽網站">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="container">
+  <h1 class="page-title">合作廠商</h1>
+  <p class="page-sub">感謝以下廠商與單位的支持</p>
+  <div id="partners"></div>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.getElementById("partners").innerHTML = SITE.partners.map(function (cat) {
+  return '<h2 class="partner-cat">' + esc(cat.category) + "</h2>" + cat.items.map(function (p) {
+    var logo = p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + ' Logo">' : "廠商<br>Logo";
+    return '<article class="card partner"><div class="logo">' + logo + "</div><div><h3>" + esc(p.name) + "</h3><p>" + esc(p.intro) + "</p>" +
+      (p.url ? '<a class="more" href="' + esc(p.url) + '" target="_blank" rel="noopener">前往網站 →</a>' : "") + "</div></article>";
+  }).join("");
+}).join("");
+</script>
+</body>
+</html>

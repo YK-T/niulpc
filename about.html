@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關於我們｜蘭地爬寵社</title>
+<meta name="description" content="宜蘭大學 蘭地爬寵社 爬蟲展覽網站">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="container">
+  <div class="about-head">
+    <h1 id="ab-name"></h1>
+    <div class="school" id="ab-school"></div>
+    <div class="en" id="ab-en"></div>
+  </div>
+  <p class="about-intro" id="ab-intro"></p>
+  <figure class="about-photo"><img id="ab-photo" alt=""></figure>
+  <div class="about-social" id="ab-social"></div>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  document.getElementById("ab-name").textContent = SITE.clubNameShort;
+  document.getElementById("ab-school").textContent = SITE.school;
+  document.getElementById("ab-en").textContent = SITE.clubEnglish;
+  document.getElementById("ab-intro").textContent = SITE.about.intro;
+  var p = document.getElementById("ab-photo"); p.src = SITE.about.photo; p.alt = SITE.about.photoAlt;
+  document.getElementById("ab-social").innerHTML = socialLinks("circ", true);
+  // IG、Threads、FB 的順序依照設計稿
+  var box = document.getElementById("ab-social"), a = box.querySelectorAll("a");
+  var order = ["Instagram", "Threads", "Facebook"];
+  order.forEach(function (n) { a.forEach(function (x) { if (x.getAttribute("aria-label") === n) box.appendChild(x); }); });
+})();
+</script>
+</body>
+</html>
